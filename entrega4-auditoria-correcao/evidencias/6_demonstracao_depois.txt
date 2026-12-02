@@ -1,0 +1,45 @@
+# Executado em 02/12/2026 14:06:18 | Python 3.13.18
+$ python demonstrar.py depois
+
+=== NotasAPI: demonstração dos achados | versão: app_depois ===
+
+[A2] Token forjado com a SECRET_KEY que estava no Git
+      -> CORRIGIDO  | GET /api/notas com token forjado -> HTTP 401
+
+[A3] Como a senha da ana está guardada no banco
+      -> CORRIGIDO  | senha_hash = scrypt:131072:8:1$qHTWAJHaSb5TMtGp$3ee5176165e32c92df1b2e342d8a35da342…
+
+[A4] Busca com  ' OR 1=1 --  (logada como ana)
+      -> CORRIGIDO  | HTTP 200 []
+
+[A5] ana pede a nota 1, que é do bruno (IDOR)
+      -> CORRIGIDO  | HTTP 404 {"erro": "não encontrada"}
+      [log do servidor] WARNING acesso negado nota=1 usuario=2
+
+[A6] Cadastro com JSON vazio (entrada inesperada)
+      -> CORRIGIDO  | HTTP 400 {"erro":"informe usuario e senha"}\n
+
+[A7] 7 senhas erradas seguidas para a ana
+      -> CORRIGIDO  | respostas: [401, 401, 401, 401, 401, 429, 429]
+      [log do servidor] WARNING falha de login usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING falha de login usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING falha de login usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING falha de login usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING falha de login usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING login bloqueado usuario='ana' ip=127.0.0.1
+      [log do servidor] WARNING login bloqueado usuario='ana' ip=127.0.0.1
+
+[A7] Login de usuário existente x inexistente
+      -> CORRIGIDO  | bruno: 401 {"erro": "usuário ou senha inválidos"} | naoexiste: 401 {"erro": "usuário ou senha inválidos"}
+      [log do servidor] WARNING falha de login usuario='bruno' ip=127.0.0.1
+      [log do servidor] WARNING falha de login usuario='naoexiste' ip=127.0.0.1
+
+[A8] Campos do token emitido no login
+      -> CORRIGIDO  | claims = ['exp', 'iat', 'papel', 'sub']
+
+[A9] Cabeçalhos de segurança da resposta
+      -> CORRIGIDO  | {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Referrer-Policy": "no…
+
+Resumo app_depois: 0 de 9 verificações vulneráveis.
+
+[código de saída: 0]

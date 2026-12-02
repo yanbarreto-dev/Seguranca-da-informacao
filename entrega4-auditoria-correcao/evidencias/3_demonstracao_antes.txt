@@ -1,0 +1,35 @@
+# Executado em 02/12/2026 14:05:55 | Python 3.13.18
+$ python demonstrar.py antes
+
+=== NotasAPI: demonstração dos achados | versão: app_antes ===
+
+[A2] Token forjado com a SECRET_KEY que estava no Git
+      -> VULNERÁVEL | GET /api/notas com token forjado -> HTTP 200
+
+[A3] Como a senha da ana está guardada no banco
+      -> VULNERÁVEL | senha_hash = ffb8f7d23f538e49fe320b5cee3a431c
+
+[A4] Busca com  ' OR 1=1 --  (logada como ana)
+      -> VULNERÁVEL | HTTP 200 [{"id": 1, "texto": "SEGREDO DO ADMIN: senha do banco de produção", "titulo": "Acesso do servidor"}, {"id": 2, "texto": "segredo do bruno", "titulo": …
+
+[A5] ana pede a nota 2, que é do bruno (IDOR)
+      -> VULNERÁVEL | HTTP 200 {"dono_id": 2, "id": 2, "texto": "segredo do bruno", "titulo": "Privada"}
+
+[A6] Cadastro com JSON vazio (entrada inesperada)
+      -> VULNERÁVEL | HTTP 500 {\n  "erro": "'usuario'",\n  "trace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.13/site-packa…
+
+[A7] 7 senhas erradas seguidas para a ana
+      -> VULNERÁVEL | respostas: [401, 401, 401, 401, 401, 401, 401]
+
+[A7] Login de usuário existente x inexistente
+      -> VULNERÁVEL | bruno: 401 {"erro": "senha incorreta"} | naoexiste: 404 {"erro": "usuário não existe"}
+
+[A8] Campos do token emitido no login
+      -> VULNERÁVEL | claims = ['papel', 'sub']
+
+[A9] Cabeçalhos de segurança da resposta
+      -> VULNERÁVEL | {"Access-Control-Allow-Origin": "*"}
+
+Resumo app_antes: 9 de 9 verificações vulneráveis.
+
+[código de saída: 0]

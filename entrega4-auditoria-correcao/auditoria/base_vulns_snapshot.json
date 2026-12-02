@@ -1,0 +1,22 @@
+{
+  "descricao": "Recorte OFFLINE de avisos públicos (OSV / GitHub Advisory / NVD) para os pacotes usados pela NotasAPI. Usado SOMENTE quando o pip-audit não está disponível. Não é a base completa: a referência é sempre o pip-audit online.",
+  "consultado_em": "2026-12-02",
+  "fontes": ["https://osv.dev", "https://github.com/advisories", "https://nvd.nist.gov"],
+  "avisos": [
+    {"pacote": "flask", "id": "CVE-2023-30861", "ghsa": "GHSA-m2qf-hxjv-5gpq", "cvss": 7.5,
+     "afetadas": [["0", "2.2.5"], ["2.3.0", "2.3.2"]], "corrigida": "2.2.5 / 2.3.2",
+     "resumo": "Possível vazamento do cookie de sessão permanente entre clientes atrás de proxy de cache (falta do cabeçalho Vary: Cookie)."},
+    {"pacote": "werkzeug", "id": "CVE-2024-34069", "ghsa": "GHSA-2g68-c3qc-8985", "cvss": 7.5,
+     "afetadas": [["0", "3.0.3"]], "corrigida": "3.0.3",
+     "resumo": "O depurador interativo do Werkzeug pode permitir execução de código na máquina do desenvolvedor em certas condições."},
+    {"pacote": "jinja2", "id": "CVE-2024-22195", "ghsa": "GHSA-h5c8-rqwp-cp95", "cvss": 5.4,
+     "afetadas": [["0", "3.1.3"]], "corrigida": "3.1.3",
+     "resumo": "Filtro xmlattr aceita chaves com espaço, permitindo injeção de atributos HTML (XSS)."},
+    {"pacote": "jinja2", "id": "CVE-2024-34064", "ghsa": "GHSA-h75v-3vvj-5mfj", "cvss": 5.4,
+     "afetadas": [["0", "3.1.4"]], "corrigida": "3.1.4",
+     "resumo": "Correção incompleta do CVE-2024-22195: xmlattr ainda aceita outros caracteres em chaves (XSS)."},
+    {"pacote": "pyjwt", "id": "CVE-2022-29217", "ghsa": "GHSA-ffqj-6fqr-9h24", "cvss": 7.5,
+     "afetadas": [["1.5.0", "2.4.0"]], "corrigida": "2.4.0",
+     "resumo": "Confusão de chave/algoritmo: quem envia o token pode influenciar o algoritmo de assinatura usado."}
+  ]
+}

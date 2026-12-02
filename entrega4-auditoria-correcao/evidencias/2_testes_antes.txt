@@ -1,0 +1,272 @@
+# Executado em 02/12/2026 14:05:54 | Python 3.13.18
+$ APP_VERSAO=antes python -m pytest -v -p no:cacheprovider
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+NotasAPI - versão testada: app_antes
+rootdir: /home/claude/e4/entrega4-auditoria-correcao
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 20 items
+
+tests/test_auditoria.py::test_auditor_detecta_todas_as_regras_no_codigo_vulneravel PASSED [  5%]
+tests/test_auditoria.py::test_auditor_detecta_cves_nas_dependencias_antigas PASSED [ 10%]
+tests/test_auditoria.py::test_auditor_nao_acusa_codigo_corrigido PASSED  [ 15%]
+tests/test_auditoria.py::test_auditor_detecta_sql_com_format_e_concatenacao PASSED [ 20%]
+tests/test_funcional.py::test_cadastro_login_e_crud_de_notas PASSED      [ 25%]
+tests/test_funcional.py::test_login_com_senha_errada_e_recusado PASSED   [ 30%]
+tests/test_funcional.py::test_rota_protegida_exige_token PASSED          [ 35%]
+tests/test_seguranca.py::test_A1_dependencias_sem_vulnerabilidade_conhecida FAILED [ 40%]
+tests/test_seguranca.py::test_A2_codigo_sem_segredos_fixos FAILED        [ 45%]
+tests/test_seguranca.py::test_A2_aplicacao_nao_sobe_sem_segredo_configurado FAILED [ 50%]
+tests/test_seguranca.py::test_A2_token_forjado_com_chave_vazada_e_recusado FAILED [ 55%]
+tests/test_seguranca.py::test_A3_senha_armazenada_com_kdf_lenta_e_salt FAILED [ 60%]
+tests/test_seguranca.py::test_A4_busca_nao_permite_injecao_de_sql FAILED [ 65%]
+tests/test_seguranca.py::test_A5_usuario_nao_le_nota_de_outro_idor FAILED [ 70%]
+tests/test_seguranca.py::test_A6_erro_nao_expoe_stack_trace FAILED       [ 75%]
+tests/test_seguranca.py::test_A7_login_bloqueia_forca_bruta FAILED       [ 80%]
+tests/test_seguranca.py::test_A7_login_nao_revela_se_usuario_existe FAILED [ 85%]
+tests/test_seguranca.py::test_A8_token_emitido_tem_expiracao FAILED      [ 90%]
+tests/test_seguranca.py::test_A8_token_sem_exp_e_recusado FAILED         [ 95%]
+tests/test_seguranca.py::test_A9_cabecalhos_de_seguranca_e_cors FAILED   [100%]
+
+=================================== FAILURES ===================================
+______________ test_A1_dependencias_sem_vulnerabilidade_conhecida ______________
+
+    def test_A1_dependencias_sem_vulnerabilidade_conhecida():
+        achados, fonte = auditar.auditar_dependencias(PASTA_APP)
+>       assert achados == [], f"{len(achados)} CVE(s) via {fonte}: " + "; ".join(a["detalhe"] for a in achados)
+E       AssertionError: 5 CVE(s) via recorte offline de avisos públicos consultado em 2026-12-02 (pip-audit não instalado): flask==2.2.2: CVE-2023-30861 / GHSA-m2qf-hxjv-5gpq (CVSS 7.5, corrigida em 2.2.5 / 2.3.2); werkzeug==2.2.2: CVE-2024-34069 / GHSA-2g68-c3qc-8985 (CVSS 7.5, corrigida em 3.0.3); jinja2==3.1.2: CVE-2024-22195 / GHSA-h5c8-rqwp-cp95 (CVSS 5.4, corrigida em 3.1.3); jinja2==3.1.2: CVE-2024-34064 / GHSA-h75v-3vvj-5mfj (CVSS 5.4, corrigida em 3.1.4); pyjwt==2.3.0: CVE-2022-29217 / GHSA-ffqj-6fqr-9h24 (CVSS 7.5, corrigida em 2.4.0)
+E       assert [{'regra': 'D...a em 2.4.0)'}] == []
+E         
+E         Left contains 5 more items, first extra item: {'regra': 'DEP-01', 'arquivo': 'requirements.txt', 'linha': 0, 'detalhe': 'flask==2.2.2: CVE-2023-30861 / GHSA-m2qf-hxjv-5gpq (CVSS 7.5, corrigida em 2.2.5 / 2.3.2)'}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (35 lines hidden), use '-vv' to show
+
+tests/test_seguranca.py:28: AssertionError
+______________________ test_A2_codigo_sem_segredos_fixos _______________________
+
+    def test_A2_codigo_sem_segredos_fixos():
+        seg = [a for a in auditar.auditar_codigo(PASTA_APP) if a["regra"].startswith("SEC")]
+>       assert seg == [], seg
+E       AssertionError: [{'regra': 'SEC-01', 'arquivo': 'app.py', 'linha': 28, 'detalhe': "SECRET_KEY = 'nota…' (34 caracteres)"}, {'regra': 'SEC-01', 'arquivo': 'app.py', 'linha': 29, 'detalhe': "ADMIN_SENHA = 'admi…' (8 caracteres)"}]
+E       assert [{'regra': 'S...caracteres)'}] == []
+E         
+E         Left contains 2 more items, first extra item: {'regra': 'SEC-01', 'arquivo': 'app.py', 'linha': 28, 'detalhe': "SECRET_KEY = 'nota…' (34 caracteres)"}
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated (12 lines hidden), use '-vv' to show
+
+tests/test_seguranca.py:34: AssertionError
+______________ test_A2_aplicacao_nao_sobe_sem_segredo_configurado ______________
+
+modulo = <module 'notas_app_antes' from '/home/claude/e4/entrega4-auditoria-correcao/app_antes/app.py'>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_A2_aplicacao_nao_sobe_sem0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f87d5de6cf0>
+
+    def test_A2_aplicacao_nao_sobe_sem_segredo_configurado(modulo, tmp_path, monkeypatch):
+        monkeypatch.delenv("NOTAS_SECRET_KEY", raising=False)
+        with pytest.raises(Exception):
+            modulo.create_app(str(tmp_path / "x.db"))
+>           pytest.fail("subiu sem NOTAS_SECRET_KEY: está usando segredo embutido no código")
+E           Failed: subiu sem NOTAS_SECRET_KEY: está usando segredo embutido no código
+
+tests/test_seguranca.py:41: Failed
+______________ test_A2_token_forjado_com_chave_vazada_e_recusado _______________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5c52c00>
+
+    def test_A2_token_forjado_com_chave_vazada_e_recusado(cliente, criar_usuario):
+        criar_usuario("ana")
+        agora = datetime.now(timezone.utc)
+        forjado = jwt.encode({"sub": "1", "papel": "admin", "iat": agora, "exp": agora + timedelta(minutes=5)},
+                             CHAVE_VAZADA, algorithm="HS256")
+        r = cliente.get("/api/notas", headers={"Authorization": f"Bearer {forjado}"})
+>       assert r.status_code == 401, "token assinado com a chave que estava no Git foi aceito"
+E       AssertionError: token assinado com a chave que estava no Git foi aceito
+E       assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+tests/test_seguranca.py:50: AssertionError
+________________ test_A3_senha_armazenada_com_kdf_lenta_e_salt _________________
+
+app = <Flask 'notas_app_antes'>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5c53600>
+
+    def test_A3_senha_armazenada_com_kdf_lenta_e_salt(app, criar_usuario):
+        criar_usuario("ana", "Mesma-senha-123")
+        criar_usuario("bruno", "Mesma-senha-123")
+        con = sqlite3.connect(app.config["DB_PATH"])
+        h_ana, h_bruno = [r[0] for r in con.execute(
+            "SELECT senha_hash FROM usuarios WHERE usuario IN ('ana','bruno') ORDER BY usuario")]
+        con.close()
+>       assert h_ana != hashlib.md5(b"Mesma-senha-123").hexdigest(), "hash é MD5 puro"
+E       AssertionError: hash é MD5 puro
+E       assert 'e967e9f97a2f543a24e077004b3e263c' != 'e967e9f97a2f543a24e077004b3e263c'
+E        +  where 'e967e9f97a2f543a24e077004b3e263c' = <built-in method hexdigest of _hashlib.HASH object at 0x7f87d5c70af0>()
+E        +    where <built-in method hexdigest of _hashlib.HASH object at 0x7f87d5c70af0> = <md5 _hashlib.HASH object @ 0x7f87d5c70af0>.hexdigest
+E        +      where <md5 _hashlib.HASH object @ 0x7f87d5c70af0> = <built-in function openssl_md5>(b'Mesma-senha-123')
+E        +        where <built-in function openssl_md5> = hashlib.md5
+
+tests/test_seguranca.py:61: AssertionError
+___________________ test_A4_busca_nao_permite_injecao_de_sql ___________________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5cd0720>
+
+    def test_A4_busca_nao_permite_injecao_de_sql(cliente, criar_usuario):
+        h_bruno = criar_usuario("bruno")
+        cliente.post("/api/notas", json={"titulo": "Privada", "texto": "segredo do bruno"}, headers=h_bruno)
+        h_ana = criar_usuario("ana")
+        r = cliente.get("/api/notas", query_string={"busca": "' OR 1=1 --"}, headers=h_ana)
+        assert r.status_code == 200
+>       assert all("bruno" not in n["texto"] for n in r.get_json()), "injeção devolveu notas de outro usuário"
+E       AssertionError: injeção devolveu notas de outro usuário
+E       assert False
+E        +  where False = all(<generator object test_A4_busca_nao_permite_injecao_de_sql.<locals>.<genexpr> at 0x7f87d5cd82b0>)
+
+tests/test_seguranca.py:73: AssertionError
+__________________ test_A5_usuario_nao_le_nota_de_outro_idor ___________________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5cd2200>
+
+    def test_A5_usuario_nao_le_nota_de_outro_idor(cliente, criar_usuario):
+        h_bruno = criar_usuario("bruno")
+        nid = cliente.post("/api/notas", json={"titulo": "Privada", "texto": "segredo do bruno"},
+                           headers=h_bruno).get_json()["id"]
+        h_ana = criar_usuario("ana")
+        r = cliente.get(f"/api/notas/{nid}", headers=h_ana)
+>       assert r.status_code == 404, f"ana leu a nota {nid} do bruno: {r.get_json()}"
+E       AssertionError: ana leu a nota 2 do bruno: {'dono_id': 2, 'id': 2, 'texto': 'segredo do bruno', 'titulo': 'Privada'}
+E       assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+tests/test_seguranca.py:83: AssertionError
+______________________ test_A6_erro_nao_expoe_stack_trace ______________________
+
+app = <Flask 'notas_app_antes'>
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+
+    def test_A6_erro_nao_expoe_stack_trace(app, cliente):
+        r = cliente.post("/api/cadastro", json={})          # entrada malformada
+        corpo = r.get_data(as_text=True)
+>       assert "Traceback" not in corpo and "trace" not in (r.get_json() or {}), "stack trace vazou: " + corpo[:160]
+E       AssertionError: stack trace vazou: {
+E           "erro": "'usuario'",
+E           "trace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 917, in full_disp
+E       assert ('Traceback' not in '{\n  "erro"...o\'\\n"\n}\n'
+E         
+E         'Traceback' is contained here:
+E           {
+E             "erro": "'usuario'",
+E             "trace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 917, in full_dispatch_request\n    rv = self.dispatch_request()\n  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 902, in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/home/claude/e4/entrega4-auditoria-correcao/app_antes/app.p...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests/test_seguranca.py:90: AssertionError
+______________________ test_A7_login_bloqueia_forca_bruta ______________________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5c50220>
+
+    def test_A7_login_bloqueia_forca_bruta(cliente, criar_usuario):
+        criar_usuario("ana")
+        codigos = [cliente.post("/api/login", json={"usuario": "ana", "senha": f"chute-{i:04d}"}).status_code
+                   for i in range(7)]
+>       assert codigos[-1] == 429, f"7 tentativas erradas e nenhum bloqueio: {codigos}"
+E       AssertionError: 7 tentativas erradas e nenhum bloqueio: [401, 401, 401, 401, 401, 401, 401]
+E       assert 401 == 429
+
+tests/test_seguranca.py:100: AssertionError
+__________________ test_A7_login_nao_revela_se_usuario_existe __________________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5c07ba0>
+
+    def test_A7_login_nao_revela_se_usuario_existe(cliente, criar_usuario):
+        criar_usuario("ana")
+        existe = cliente.post("/api/login", json={"usuario": "ana", "senha": "errada-errada"})
+        nao_existe = cliente.post("/api/login", json={"usuario": "ninguem", "senha": "errada-errada"})
+>       assert (existe.status_code, existe.get_json()) == (nao_existe.status_code, nao_existe.get_json())
+E       AssertionError: assert (401, {'erro'...a incorreta'}) == (404, {'erro'... não existe'})
+E         
+E         At index 0 diff: 401 != 404
+E         
+E         Full diff:
+E           (
+E         -     404,
+E         ?       ^...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+tests/test_seguranca.py:107: AssertionError
+_____________________ test_A8_token_emitido_tem_expiracao ______________________
+
+app = <Flask 'notas_app_antes'>
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5cd3ba0>
+
+    def test_A8_token_emitido_tem_expiracao(app, cliente, criar_usuario):
+        h = criar_usuario("ana")
+        claims = jwt.decode(h["Authorization"][7:], app.config["SECRET_KEY"], algorithms=["HS256"])
+>       assert "exp" in claims, f"token sem expiração: {claims}"
+E       AssertionError: token sem expiração: {'sub': '2', 'papel': 'usuario'}
+E       assert 'exp' in {'sub': '2', 'papel': 'usuario'}
+
+tests/test_seguranca.py:114: AssertionError
+_______________________ test_A8_token_sem_exp_e_recusado _______________________
+
+app = <Flask 'notas_app_antes'>
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+criar_usuario = <function criar_usuario.<locals>._criar at 0x7f87d5cd0c20>
+
+    def test_A8_token_sem_exp_e_recusado(app, cliente, criar_usuario):
+        criar_usuario("ana")
+        eterno = jwt.encode({"sub": "1", "papel": "usuario"}, app.config["SECRET_KEY"], algorithm="HS256")
+>       assert cliente.get("/api/notas", headers={"Authorization": f"Bearer {eterno}"}).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get('/api/notas', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicGFwZWwiOiJ1c3VhcmlvIn0._HNc3nbUFMjr_slOG2w1qbZ8lGjPEb-jCG1h1RrE0ls'})
+E        +      where get = <FlaskClient <Flask 'notas_app_antes'>>.get
+
+tests/test_seguranca.py:121: AssertionError
+____________________ test_A9_cabecalhos_de_seguranca_e_cors ____________________
+
+cliente = <FlaskClient <Flask 'notas_app_antes'>>
+
+    def test_A9_cabecalhos_de_seguranca_e_cors(cliente):
+        r = cliente.get("/api/notas")
+>       assert r.headers.get("X-Content-Type-Options") == "nosniff"
+E       AssertionError: assert None == 'nosniff'
+E        +  where None = get('X-Content-Type-Options')
+E        +    where get = Headers([('Content-Type', 'application/json'), ('Content-Length', '37'), ('Access-Control-Allow-Origin', '*')]).get
+E        +      where Headers([('Content-Type', 'application/json'), ('Content-Length', '37'), ('Access-Control-Allow-Origin', '*')]) = <WrapperTestResponse streamed [401 UNAUTHORIZED]>.headers
+
+tests/test_seguranca.py:127: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_seguranca.py::test_A1_dependencias_sem_vulnerabilidade_conhecida
+FAILED tests/test_seguranca.py::test_A2_codigo_sem_segredos_fixos - Assertion...
+FAILED tests/test_seguranca.py::test_A2_aplicacao_nao_sobe_sem_segredo_configurado
+FAILED tests/test_seguranca.py::test_A2_token_forjado_com_chave_vazada_e_recusado
+FAILED tests/test_seguranca.py::test_A3_senha_armazenada_com_kdf_lenta_e_salt
+FAILED tests/test_seguranca.py::test_A4_busca_nao_permite_injecao_de_sql - As...
+FAILED tests/test_seguranca.py::test_A5_usuario_nao_le_nota_de_outro_idor - A...
+FAILED tests/test_seguranca.py::test_A6_erro_nao_expoe_stack_trace - Assertio...
+FAILED tests/test_seguranca.py::test_A7_login_bloqueia_forca_bruta - Assertio...
+FAILED tests/test_seguranca.py::test_A7_login_nao_revela_se_usuario_existe - ...
+FAILED tests/test_seguranca.py::test_A8_token_emitido_tem_expiracao - Asserti...
+FAILED tests/test_seguranca.py::test_A8_token_sem_exp_e_recusado - AssertionE...
+FAILED tests/test_seguranca.py::test_A9_cabecalhos_de_seguranca_e_cors - Asse...
+========================= 13 failed, 7 passed in 0.42s =========================
+
+[código de saída: 1]

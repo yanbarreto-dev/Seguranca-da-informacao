@@ -1,0 +1,34 @@
+# Executado em 02/12/2026 14:06:12 | Python 3.13.18
+$ APP_VERSAO=depois python -m pytest -v -p no:cacheprovider
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+NotasAPI - versão testada: app_depois
+rootdir: /home/claude/e4/entrega4-auditoria-correcao
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 20 items
+
+tests/test_auditoria.py::test_auditor_detecta_todas_as_regras_no_codigo_vulneravel PASSED [  5%]
+tests/test_auditoria.py::test_auditor_detecta_cves_nas_dependencias_antigas PASSED [ 10%]
+tests/test_auditoria.py::test_auditor_nao_acusa_codigo_corrigido PASSED  [ 15%]
+tests/test_auditoria.py::test_auditor_detecta_sql_com_format_e_concatenacao PASSED [ 20%]
+tests/test_funcional.py::test_cadastro_login_e_crud_de_notas PASSED      [ 25%]
+tests/test_funcional.py::test_login_com_senha_errada_e_recusado PASSED   [ 30%]
+tests/test_funcional.py::test_rota_protegida_exige_token PASSED          [ 35%]
+tests/test_seguranca.py::test_A1_dependencias_sem_vulnerabilidade_conhecida PASSED [ 40%]
+tests/test_seguranca.py::test_A2_codigo_sem_segredos_fixos PASSED        [ 45%]
+tests/test_seguranca.py::test_A2_aplicacao_nao_sobe_sem_segredo_configurado PASSED [ 50%]
+tests/test_seguranca.py::test_A2_token_forjado_com_chave_vazada_e_recusado PASSED [ 55%]
+tests/test_seguranca.py::test_A3_senha_armazenada_com_kdf_lenta_e_salt PASSED [ 60%]
+tests/test_seguranca.py::test_A4_busca_nao_permite_injecao_de_sql PASSED [ 65%]
+tests/test_seguranca.py::test_A5_usuario_nao_le_nota_de_outro_idor PASSED [ 70%]
+tests/test_seguranca.py::test_A6_erro_nao_expoe_stack_trace PASSED       [ 75%]
+tests/test_seguranca.py::test_A7_login_bloqueia_forca_bruta PASSED       [ 80%]
+tests/test_seguranca.py::test_A7_login_nao_revela_se_usuario_existe PASSED [ 85%]
+tests/test_seguranca.py::test_A8_token_emitido_tem_expiracao PASSED      [ 90%]
+tests/test_seguranca.py::test_A8_token_sem_exp_e_recusado PASSED         [ 95%]
+tests/test_seguranca.py::test_A9_cabecalhos_de_seguranca_e_cors PASSED   [100%]
+
+============================= 20 passed in 16.92s ==============================
+
+[código de saída: 0]

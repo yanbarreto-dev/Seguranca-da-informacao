@@ -1,0 +1,5 @@
+# Versões fixadas no início do projeto e nunca atualizadas (achado A1)
+Flask==2.2.2
+Werkzeug==2.2.2
+Jinja2==3.1.2
+PyJWT==2.3.0

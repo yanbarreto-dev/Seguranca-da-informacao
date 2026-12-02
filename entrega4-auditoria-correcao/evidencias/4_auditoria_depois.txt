@@ -1,0 +1,7 @@
+# Executado em 02/12/2026 14:05:55 | Python 3.13.18
+$ python auditoria/auditar.py app_depois
+
+Auditoria de app_depois | dependências via: recorte offline de avisos públicos consultado em 2026-12-02 (pip-audit não instalado)
+Total: 0 achado(s). Relatório: evidencias/auditoria_app_depois.md
+
+[código de saída: 0]
