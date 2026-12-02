@@ -1,0 +1,12 @@
+# PERFIL FRACO (antes): configuração permissiva, só para o laboratório
+Port 22
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+PubkeyAuthentication yes
+UsePAM yes
+X11Forwarding yes
+MaxAuthTries 6
+LogLevel INFO
+PrintMotd no
+Subsystem sftp /usr/lib/openssh/sftp-server

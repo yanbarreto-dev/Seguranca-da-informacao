@@ -1,0 +1,4 @@
+# evita CRLF em arquivos usados dentro dos contêineres Linux
+*.sh text eol=lf
+lab/ssh/sshd_config.* text eol=lf
+lab/nginx/*.conf text eol=lf

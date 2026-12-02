@@ -1,0 +1,25 @@
+{
+  "projeto": "Entrega 3 - Varredura de portas e serviços",
+  "equipe": ["Ian Saulo Barros Fioravante", "Yan Felizola", "Gustavo Oliveira"],
+  "autorizacao": {
+    "declaracao": "Os integrantes da equipe são os proprietários do ambiente e autorizam, para fins didáticos, a descoberta de portas e serviços descrita neste arquivo. Nenhum alvo fora desta lista pode ser varrido.",
+    "periodo": {"inicio": "2026-11-25", "fim": "2026-12-02"}
+  },
+  "alvos_permitidos": ["127.0.0.1"],
+  "portas_permitidas": "1-10000",
+  "protocolos": ["tcp"],
+  "ferramentas": ["nmap"],
+  "scripts_nse_permitidos": [
+    "ssh-auth-methods", "ssh2-enum-algos", "ssh-hostkey",
+    "http-title", "http-headers", "redis-info"
+  ],
+  "proibido": [
+    "varrer qualquer endereço fora de alvos_permitidos",
+    "ataque de força bruta, exploração de vulnerabilidades ou negação de serviço",
+    "usar dados ou credenciais reais"
+  ],
+  "servicos_necessarios": {
+    "8080/tcp": "Aplicação web (nginx): única porta de negócio do laboratório",
+    "2223/tcp": "Administração remota via SSH endurecido (somente chave)"
+  }
+}

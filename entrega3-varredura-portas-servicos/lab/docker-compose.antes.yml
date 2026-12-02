@@ -1,0 +1,42 @@
+# LABORATÓRIO - ESTADO "ANTES" (superfície de ataque ampla, de propósito)
+# Todas as portas são publicadas SOMENTE em 127.0.0.1: nada fica acessível pela rede.
+name: lab-entrega3
+
+services:
+  ssh-fraco:            # SSH com senha e login de root (achado crítico)
+    build:
+      context: ./ssh
+      args:
+        SSHD_PROFILE: fraco
+    environment:
+      LAB_SENHA: "lab123"          # senha fraca, só para o laboratório
+    ports:
+      - "127.0.0.1:2222:22"
+
+  ssh-admin:            # SSH de administração já com boas práticas
+    build:
+      context: ./ssh
+      args:
+        SSHD_PROFILE: endurecido
+    volumes:
+      - ./ssh/chaves:/keys:ro
+    ports:
+      - "127.0.0.1:2223:22"
+
+  web:                  # aplicação web (porta de negócio)
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+
+  cache:                # Redis sem autenticação, exposto sem necessidade
+    image: redis:7-alpine
+    command: ["redis-server", "--protected-mode", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  db:                   # PostgreSQL publicado, embora só a aplicação precise dele
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: "lab-senha-fraca"   # limitação conhecida do laboratório (ASVS 13.3.1)
+    ports:
+      - "127.0.0.1:5432:5432"

@@ -1,0 +1,28 @@
+test_aliases_apontam_para_servicos_existentes (test_analisar.TestBase.test_aliases_apontam_para_servicos_existentes) ... ok
+test_todos_os_servicos_tem_campos_e_referencias (test_analisar.TestBase.test_todos_os_servicos_tem_campos_e_referencias) ... ok
+test_antes (test_analisar.TestClassificacao.test_antes) ... ok
+test_depois_http_remove_versao_mas_mantem_risco_residual_sem_tls (test_analisar.TestClassificacao.test_depois_http_remove_versao_mas_mantem_risco_residual_sem_tls) ... ok
+test_necessidade_vem_do_escopo (test_analisar.TestClassificacao.test_necessidade_vem_do_escopo) ... ok
+test_porta_fechada_nao_entra_na_tabela (test_analisar.TestClassificacao.test_porta_fechada_nao_entra_na_tabela) ... ok
+test_servico_desconhecido_usa_fallback (test_analisar.TestClassificacao.test_servico_desconhecido_usa_fallback) ... ok
+test_comparar_antes_depois (test_analisar.TestComparacaoESaida.test_comparar_antes_depois) ... ok
+test_csv_gerado (test_analisar.TestComparacaoESaida.test_csv_gerado) ... ok
+test_markdown_tem_colunas_exigidas (test_analisar.TestComparacaoESaida.test_markdown_tem_colunas_exigidas) ... ok
+test_le_portas_e_versao (test_analisar.TestLeitura.test_le_portas_e_versao) ... ok
+test_mescla_descoberta_versoes_e_scripts (test_analisar.TestLeitura.test_mescla_descoberta_versoes_e_scripts) ... ok
+test_pasta_sem_xml_falha_com_mensagem (test_analisar.TestLeitura.test_pasta_sem_xml_falha_com_mensagem) ... ok
+test_descoberta_respeita_faixa_do_escopo (test_varrer.TestComandos.test_descoberta_respeita_faixa_do_escopo) ... ok
+test_nenhum_comando_usa_shell (test_varrer.TestComandos.test_nenhum_comando_usa_shell) ... ok
+test_scripts_dentro_da_lista_permitida (test_varrer.TestComandos.test_scripts_dentro_da_lista_permitida) ... ok
+test_sempre_conecta_tcp_sem_dns_e_sem_udp (test_varrer.TestComandos.test_sempre_conecta_tcp_sem_dns_e_sem_udp) ... ok
+test_aceita_loopback (test_varrer.TestEscopo.test_aceita_loopback) ... ok
+test_cli_recusa_com_codigo_3 (test_varrer.TestEscopo.test_cli_recusa_com_codigo_3) ... RECUSADO: 8.8.8.8 NÃO está em alvos_permitidos do escopo.json. Varredura recusada.
+ok
+test_periodo (test_varrer.TestEscopo.test_periodo) ... ok
+test_recusa_alvos_fora_do_escopo (test_varrer.TestEscopo.test_recusa_alvos_fora_do_escopo) ... ok
+test_recusa_faixas_e_nomes (test_varrer.TestEscopo.test_recusa_faixas_e_nomes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.011s
+
+OK

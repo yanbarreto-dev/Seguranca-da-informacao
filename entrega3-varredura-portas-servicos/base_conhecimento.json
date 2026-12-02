@@ -1,0 +1,98 @@
+{
+  "aliases": {
+    "http-proxy": "http", "http-alt": "http", "ssl/http": "https", "ssl/https": "https",
+    "postgres": "postgresql", "netbios-ssn": "microsoft-ds", "ms-wbt-server": "rdp"
+  },
+  "servicos": {
+    "ssh": {
+      "risco": "Porta de administração remota: alvo frequente de força bruta e de credenciais vazadas.",
+      "severidade": "Média",
+      "recomendacao": "Somente chave pública, sem login de root, AllowUsers, MaxAuthTries baixo, restrição de origem (firewall/VPN) e rotação de chaves.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.5, 5.17, 8.20", "nist": "PR.AA-03, PR.IR-01"}
+    },
+    "http": {
+      "risco": "Tráfego em texto claro (sem TLS) e possível exposição da versão do servidor.",
+      "severidade": "Média",
+      "recomendacao": "Publicar apenas por HTTPS (TLS 1.2/1.3), ocultar a versão (server_tokens off) e adicionar cabeçalhos de segurança.",
+      "refs": {"owasp": "A02, A04", "asvs": "12.1.1, V13", "iso": "8.20, 8.24, 8.9", "nist": "PR.IR-01, PR.PS-01"}
+    },
+    "https": {
+      "risco": "Serviço web com TLS; o risco depende de versão de protocolo, cifras e certificado.",
+      "severidade": "Baixa",
+      "recomendacao": "Permitir somente TLS 1.2/1.3, certificado válido e renovação automática.",
+      "refs": {"owasp": "A02", "asvs": "12.1.1", "iso": "8.24", "nist": "PR.PS-01"}
+    },
+    "redis": {
+      "risco": "Banco em memória sem autenticação por padrão: leitura/gravação de dados e, em casos conhecidos, execução de comandos por quem alcançar a porta.",
+      "severidade": "Alta",
+      "recomendacao": "Não publicar a porta; manter na rede interna, ativar requirepass/ACL e protected-mode, e restringir por firewall.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.20, 8.21, 8.9", "nist": "PR.IR-01, PR.PS-01"}
+    },
+    "postgresql": {
+      "risco": "Banco de dados acessível pela rede: alvo de força bruta e de explorações de versão.",
+      "severidade": "Alta",
+      "recomendacao": "Não publicar a porta; acesso só da aplicação pela rede interna, pg_hba.conf restritivo e segredo em cofre.",
+      "refs": {"owasp": "A02", "asvs": "V13, 13.3.1", "iso": "8.20, 8.21, 5.17", "nist": "PR.IR-01, PR.AA-03"}
+    },
+    "mysql": {
+      "risco": "Banco de dados acessível pela rede: alvo de força bruta e de explorações de versão.",
+      "severidade": "Alta",
+      "recomendacao": "Não publicar a porta; bind-address interno, contas com privilégio mínimo e TLS.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.20, 8.21", "nist": "PR.IR-01"}
+    },
+    "mongodb": {
+      "risco": "Instâncias sem autenticação são frequentemente vazadas na internet.",
+      "severidade": "Alta",
+      "recomendacao": "Ativar autenticação, não publicar a porta e restringir por firewall.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.20, 8.9", "nist": "PR.IR-01"}
+    },
+    "ftp": {
+      "risco": "Credenciais e dados trafegam em texto claro; login anônimo é comum.",
+      "severidade": "Alta",
+      "recomendacao": "Substituir por SFTP/FTPS e desabilitar acesso anônimo.",
+      "refs": {"owasp": "A02, A04", "asvs": "12.1.1", "iso": "8.24, 8.20", "nist": "PR.IR-01"}
+    },
+    "telnet": {
+      "risco": "Administração remota sem criptografia: senhas visíveis na rede.",
+      "severidade": "Crítica",
+      "recomendacao": "Desativar e substituir por SSH com chaves.",
+      "refs": {"owasp": "A02, A04", "asvs": "12.1.1", "iso": "8.5, 8.24", "nist": "PR.AA-03, PR.IR-01"}
+    },
+    "smtp": {
+      "risco": "Serviço de e-mail aberto pode permitir relay e vazamento de informações.",
+      "severidade": "Média",
+      "recomendacao": "Exigir autenticação e TLS; bloquear relay aberto.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.21", "nist": "PR.IR-01"}
+    },
+    "domain": {
+      "risco": "DNS exposto pode permitir amplificação e transferência de zona indevida.",
+      "severidade": "Média",
+      "recomendacao": "Restringir consultas recursivas e transferência de zona.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.21", "nist": "PR.IR-01"}
+    },
+    "microsoft-ds": {
+      "risco": "SMB exposto é vetor clássico de movimentação lateral e ransomware.",
+      "severidade": "Alta",
+      "recomendacao": "Bloquear no perímetro, desabilitar SMBv1 e exigir assinatura SMB.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.20, 8.8", "nist": "PR.IR-01, ID.RA-01"}
+    },
+    "rdp": {
+      "risco": "Área de trabalho remota exposta sofre força bruta constante.",
+      "severidade": "Alta",
+      "recomendacao": "Não expor; usar VPN/gateway com MFA e NLA.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.5, 8.20", "nist": "PR.AA-03, PR.IR-01"}
+    },
+    "vnc": {
+      "risco": "Acesso remoto gráfico com autenticação fraca ou sem cifragem.",
+      "severidade": "Alta",
+      "recomendacao": "Não expor; encapsular em túnel SSH ou VPN.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.5, 8.20", "nist": "PR.AA-03, PR.IR-01"}
+    },
+    "desconhecido": {
+      "risco": "Serviço não identificado: sem inventário não é possível avaliar o risco.",
+      "severidade": "Média",
+      "recomendacao": "Identificar o responsável e a necessidade; se não for necessário, desativar ou bloquear.",
+      "refs": {"owasp": "A02", "asvs": "V13", "iso": "8.20, 8.8", "nist": "ID.AM-02, PR.IR-01"}
+    }
+  }
+}

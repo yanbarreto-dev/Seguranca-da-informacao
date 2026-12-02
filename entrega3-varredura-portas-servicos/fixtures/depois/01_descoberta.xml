@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sT -Pn -n -p 1-10000 --open 127.0.0.1" start="1" version="7.95">
+<host><status state="up" reason="user-set"/><address addr="127.0.0.1" addrtype="ipv4"/><ports>
+<port protocol="tcp" portid="2223"><state state="open" reason="syn-ack"/>
+<service name="EtherNetIP-1"/>
+</port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack"/>
+<service name="http-proxy"/>
+</port>
+</ports></host></nmaprun>

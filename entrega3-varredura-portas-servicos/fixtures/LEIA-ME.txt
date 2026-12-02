@@ -1,0 +1,2 @@
+Arquivos SINTÉTICOS no formato XML do Nmap, usados apenas pelos testes unitários do analisador.
+NÃO são evidência de varredura. A evidência real fica em evidencias/ (gerada por varrer.py).

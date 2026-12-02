@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sT -sV -Pn -n -p 2222,2223,5432,6379,8080 127.0.0.1" start="1" version="7.95">
+<host><status state="up" reason="user-set"/><address addr="127.0.0.1" addrtype="ipv4"/><ports>
+<port protocol="tcp" portid="2222"><state state="open" reason="syn-ack"/>
+<service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.5" extrainfo="Ubuntu Linux; protocol 2.0"/>
+</port>
+<port protocol="tcp" portid="2223"><state state="open" reason="syn-ack"/>
+<service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.5" extrainfo="Ubuntu Linux; protocol 2.0"/>
+</port>
+<port protocol="tcp" portid="5432"><state state="open" reason="syn-ack"/>
+<service name="postgresql" product="PostgreSQL DB" version="9.6.0 or later"/>
+</port>
+<port protocol="tcp" portid="6379"><state state="open" reason="syn-ack"/>
+<service name="redis" product="Redis key-value store" version="7.4.2"/>
+</port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack"/>
+<service name="http" product="nginx" version="1.27.4"/>
+</port>
+</ports></host></nmaprun>

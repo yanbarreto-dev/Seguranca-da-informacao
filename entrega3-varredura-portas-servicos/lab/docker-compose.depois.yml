@@ -1,0 +1,30 @@
+# LABORATÓRIO - ESTADO "DEPOIS" (superfície de ataque reduzida)
+# Removido: ssh-fraco. Sem porta publicada: cache e db (ficam só na rede interna).
+# Endurecido: nginx sem versão no cabeçalho e com cabeçalhos de segurança.
+name: lab-entrega3
+
+services:
+  ssh-admin:
+    build:
+      context: ./ssh
+      args:
+        SSHD_PROFILE: endurecido
+    volumes:
+      - ./ssh/chaves:/keys:ro
+    ports:
+      - "127.0.0.1:2223:22"
+
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/default.depois.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"
+
+  cache:
+    image: redis:7-alpine          # protected-mode padrão e nenhuma porta publicada
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: "lab-senha-fraca"

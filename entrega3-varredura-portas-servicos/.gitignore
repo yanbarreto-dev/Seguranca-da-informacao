@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# chaves SSH do laboratório: NUNCA versionar a chave privada
+lab/ssh/chaves/*
+!lab/ssh/chaves/.gitkeep

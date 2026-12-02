@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sT -sV -Pn -n -p 2223,8080 127.0.0.1" start="1" version="7.95">
+<host><status state="up" reason="user-set"/><address addr="127.0.0.1" addrtype="ipv4"/><ports>
+<port protocol="tcp" portid="2223"><state state="open" reason="syn-ack"/>
+<service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.5" extrainfo="Ubuntu Linux; protocol 2.0"/>
+</port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack"/>
+<service name="http" product="nginx" version="1.27.4"/>
+</port>
+</ports></host></nmaprun>
